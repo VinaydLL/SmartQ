@@ -10,11 +10,11 @@
 
 ---
 
-## 🎯 Project Concept
+## Project Concept
 
 In public healthcare facilities across India, citizens routinely spend hours standing in crowded corridors waiting for outpatient consultations, diagnostics, and dispensaries. **SmartQ** eliminates physical waiting by providing a real-time, AI-predicted digital queue where citizens can join remotely, receive progressive notifications, and arrive precisely when their turn approaches.
 
-### 🏛️ The Two Main Portals
+###  The Two Main Portals
 
 1. **Customer Portal (`/` or `/customer`)**:
    - Mobile-first interface for citizens on any smartphone or browser.
@@ -34,7 +34,7 @@ In public healthcare facilities across India, citizens routinely spend hours sta
 
 ---
 
-## 🧠 Independent AI Waiting-Time Prediction Engine
+##  Independent AI Waiting-Time Prediction Engine
 
 The waiting time is estimated using an independent module (`backend/src/prediction/engine.js`) that incorporates:
 - **Queue Depth**: Number of citizens waiting ahead.
@@ -46,7 +46,7 @@ The waiting time is estimated using an independent module (`backend/src/predicti
 
 ---
 
-## 🏗️ MERN Project Architecture
+##  MERN Project Architecture
 
 ```
 SmartQ/
@@ -91,7 +91,7 @@ SmartQ/
 
 ---
 
-## ⚡ Quick Start & Local Execution
+##  Quick Start & Local Execution
 
 ### Prerequisites
 - **Node.js 22+** (built-in `node:sqlite` support for `queue_vision.db` migration) & **npm**
@@ -148,7 +148,7 @@ Open `http://localhost:5173` in your browser.
 
 ---
 
-## 🧪 Automated Testing & Frontend Build Verification
+##  Automated Testing & Frontend Build Verification
 
 Run the automated MERN backend test suite (uses `mongodb-memory-server` + `supertest` + `ws`):
 
@@ -165,7 +165,7 @@ npm run build:client
 
 ---
 
-## 👥 Demo Credentials & Demonstration Guide
+##  Demo Credentials & Demonstration Guide
 
 ### Admin Portal Credentials
 - **URL**: `http://localhost:5173/admin/login`
@@ -181,7 +181,7 @@ npm run build:client
 
 ---
 
-## 🐳 Docker Deployment
+##  Docker Deployment
 
 Launch the complete MERN stack (MongoDB 7 + Express/Node + Nginx/React):
 
@@ -195,7 +195,7 @@ docker-compose ps
 
 ---
 
-## 🛡️ Security & Privacy
+##  Security & Privacy
 
 - **JWT Authentication** (`HS256`) with configurable token expiry.
 - **Bcrypt Password Hashing** via `bcryptjs` (compatible with existing `$2b$` hashes).
@@ -205,5 +205,5 @@ docker-compose ps
 
 ---
 
-## 🏆 SmartQ
+##  SmartQ
 AI-Powered Smart Queue Prediction & Management.
