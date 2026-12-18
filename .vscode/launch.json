@@ -2,7 +2,7 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "name": "Start SmartQueue (Full Stack)",
+      "name": "Start SmartQ (Full Stack)",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/start.js",
@@ -11,7 +11,7 @@
       "skipFiles": ["<node_internals>/**"]
     },
     {
-      "name": "Start SmartQueue Backend (Express)",
+      "name": "Start SmartQ Backend (Express)",
       "type": "node",
       "request": "launch",
       "program": "${workspaceFolder}/backend/src/server.js",
@@ -20,7 +20,7 @@
       "skipFiles": ["<node_internals>/**"]
     },
     {
-      "name": "Run SmartQueue Backend Tests",
+      "name": "Run SmartQ Backend Tests",
       "type": "node",
       "request": "launch",
       "runtimeExecutable": "npm",

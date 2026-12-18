@@ -186,7 +186,7 @@ export class QueueService {
   static async callNext({
     queueId,
     counterId = null,
-    adminUserEmail = 'admin@smartqueue.gov.in'
+    adminUserEmail = 'admin@smartq.gov.in'
   }) {
     const queue = await Queue.findOne({ id: queueId });
     if (!queue) {
@@ -279,7 +279,7 @@ export class QueueService {
     };
   }
 
-  static async serveEntry({ entryId, adminUserEmail = 'admin@smartqueue.gov.in' }) {
+  static async serveEntry({ entryId, adminUserEmail = 'admin@smartq.gov.in' }) {
     const entry = await QueueEntry.findOne({ id: entryId });
     if (!entry) {
       throw new ApiError(400, 'Queue entry not found');
@@ -358,7 +358,7 @@ export class QueueService {
     };
   }
 
-  static async skipEntry({ entryId, adminUserEmail = 'admin@smartqueue.gov.in' }) {
+  static async skipEntry({ entryId, adminUserEmail = 'admin@smartq.gov.in' }) {
     const entry = await QueueEntry.findOne({ id: entryId });
     if (!entry) {
       throw new ApiError(400, 'Queue entry not found');
@@ -415,7 +415,7 @@ export class QueueService {
     return { message: `Token ${token.token_number} skipped` };
   }
 
-  static async recallEntry({ entryId, adminUserEmail = 'admin@smartqueue.gov.in' }) {
+  static async recallEntry({ entryId, adminUserEmail = 'admin@smartq.gov.in' }) {
     const entry = await QueueEntry.findOne({ id: entryId });
     if (!entry) {
       throw new ApiError(400, 'Queue entry not found');
@@ -496,7 +496,7 @@ export class QueueService {
     return { message: `Successfully left queue for token ${tokenNumber}` };
   }
 
-  static async pauseResumeQueue({ queueId, action, adminUserEmail = 'admin@smartqueue.gov.in' }) {
+  static async pauseResumeQueue({ queueId, action, adminUserEmail = 'admin@smartq.gov.in' }) {
     const queue = await Queue.findOne({ id: queueId });
     if (!queue) {
       throw new ApiError(404, 'Queue not found');

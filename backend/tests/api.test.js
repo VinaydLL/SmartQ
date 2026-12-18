@@ -67,7 +67,7 @@ after(async () => {
   }
 });
 
-describe('SmartQueue MERN Backend API & Migration Verification', () => {
+describe('SmartQ MERN Backend API & Migration Verification', () => {
   it('preserves SQLite data counts and numeric IDs in MongoDB', async () => {
     const [hospitals, services, counters, queues, tokens, entries, admin] = await Promise.all([
       Hospital.countDocuments(),
@@ -76,7 +76,7 @@ describe('SmartQueue MERN Backend API & Migration Verification', () => {
       Queue.countDocuments(),
       Token.countDocuments(),
       QueueEntry.countDocuments(),
-      User.findOne({ email: 'admin@smartqueue.gov.in' })
+      User.findOne({ email: 'admin@smartq.gov.in' })
     ]);
 
     assert.ok(hospitals >= 1);
@@ -92,13 +92,14 @@ describe('SmartQueue MERN Backend API & Migration Verification', () => {
   it('GET /api/health returns healthy MERN metadata', async () => {
     const res = await request(app).get('/api/health');
     assert.equal(res.status, 200);
-    assert.equal(res.body.app, 'SMART QUEUE');
-    assert.match(res.body.problem_statement, /SIH26129/);
+    assert.equal(res.body.app, 'SMARTQ');
+    assert.match(res.body.problem_statement, /Smart Queue/i);
+    assert.equal(res.body.team, 'SmartQ');
   });
 
   it('authenticates admin using migrated bcrypt password and rejects invalid credentials', async () => {
     const okRes = await request(app).post('/api/auth/admin/login').send({
-      email: 'admin@smartqueue.gov.in',
+      email: 'admin@smartq.gov.in',
       password: 'AdminPassword123!'
     });
     assert.equal(okRes.status, 200);
@@ -109,10 +110,10 @@ describe('SmartQueue MERN Backend API & Migration Verification', () => {
       .get('/api/auth/me')
       .set('Authorization', `Bearer ${okRes.body.access_token}`);
     assert.equal(meRes.status, 200);
-    assert.equal(meRes.body.email, 'admin@smartqueue.gov.in');
+    assert.equal(meRes.body.email, 'admin@smartq.gov.in');
 
     const badRes = await request(app).post('/api/auth/admin/login').send({
-      email: 'admin@smartqueue.gov.in',
+      email: 'admin@smartq.gov.in',
       password: 'WrongPassword!'
     });
     assert.equal(badRes.status, 401);
@@ -120,7 +121,7 @@ describe('SmartQueue MERN Backend API & Migration Verification', () => {
 
   it('registers, logs in, and authenticates customer portal users', async () => {
     const demoLogin = await request(app).post('/api/auth/customer/login').send({
-      email: 'patient@smartqueue.gov.in',
+      email: 'patient@smartq.gov.in',
       password: 'PatientPassword123!'
     });
     assert.equal(demoLogin.status, 200);
@@ -215,7 +216,7 @@ describe('SmartQueue MERN Backend API & Migration Verification', () => {
 
   it('supports full admin dashboard, queue operations, counters, services, staff, analytics, audit logs, and WebSockets', async () => {
     const loginRes = await request(app).post('/api/auth/admin/login').send({
-      email: 'admin@smartqueue.gov.in',
+      email: 'admin@smartq.gov.in',
       password: 'AdminPassword123!'
     });
     const authHeader = `Bearer ${loginRes.body.access_token}`;

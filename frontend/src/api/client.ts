@@ -17,7 +17,7 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
     headers.set('Content-Type', 'application/json');
   }
 
-  const token = localStorage.getItem('smartqueue_token');
+  const token = localStorage.getItem('smartq_token');
   if (token && !headers.has('Authorization')) {
     headers.set('Authorization', `Bearer ${token}`);
   }
@@ -42,8 +42,8 @@ async function request<T>(endpoint: string, options: RequestInit = {}): Promise<
       if (response.status === 401) {
         // Token expired or invalid
         if (window.location.pathname.startsWith('/admin') && !window.location.pathname.includes('/login')) {
-          localStorage.removeItem('smartqueue_token');
-          localStorage.removeItem('smartqueue_user');
+          localStorage.removeItem('smartq_token');
+          localStorage.removeItem('smartq_user');
           window.location.href = '/admin/login';
         }
       }

@@ -34,29 +34,29 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const savedToken = localStorage.getItem('smartqueue_token');
-    const savedUser = localStorage.getItem('smartqueue_user');
+    const savedToken = localStorage.getItem('smartq_token');
+    const savedUser = localStorage.getItem('smartq_user');
 
     if (savedToken && savedUser) {
       try {
         setToken(savedToken);
         setUser(JSON.parse(savedUser));
       } catch {
-        localStorage.removeItem('smartqueue_token');
-        localStorage.removeItem('smartqueue_user');
+        localStorage.removeItem('smartq_token');
+        localStorage.removeItem('smartq_user');
       }
     }
 
-    const savedCustomerToken = localStorage.getItem('smartqueue_customer_token');
-    const savedCustomer = localStorage.getItem('smartqueue_customer_user');
+    const savedCustomerToken = localStorage.getItem('smartq_customer_token');
+    const savedCustomer = localStorage.getItem('smartq_customer_user');
 
     if (savedCustomerToken && savedCustomer) {
       try {
         setCustomerToken(savedCustomerToken);
         setCustomer(JSON.parse(savedCustomer));
       } catch {
-        localStorage.removeItem('smartqueue_customer_token');
-        localStorage.removeItem('smartqueue_customer_user');
+        localStorage.removeItem('smartq_customer_token');
+        localStorage.removeItem('smartq_customer_user');
       }
     }
 
@@ -79,16 +79,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       token: data.access_token
     };
 
-    localStorage.setItem('smartqueue_token', data.access_token);
-    localStorage.setItem('smartqueue_user', JSON.stringify(authUser));
+    localStorage.setItem('smartq_token', data.access_token);
+    localStorage.setItem('smartq_user', JSON.stringify(authUser));
 
     setToken(data.access_token);
     setUser(authUser);
   };
 
   const logout = () => {
-    localStorage.removeItem('smartqueue_token');
-    localStorage.removeItem('smartqueue_user');
+    localStorage.removeItem('smartq_token');
+    localStorage.removeItem('smartq_user');
     setToken(null);
     setUser(null);
     window.location.href = '/admin/login';
@@ -110,8 +110,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       token: data.access_token
     };
 
-    localStorage.setItem('smartqueue_customer_token', data.access_token);
-    localStorage.setItem('smartqueue_customer_user', JSON.stringify(customerUser));
+    localStorage.setItem('smartq_customer_token', data.access_token);
+    localStorage.setItem('smartq_customer_user', JSON.stringify(customerUser));
     setCustomerToken(data.access_token);
     setCustomer(customerUser);
   };
@@ -139,8 +139,8 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
   };
 
   const customerLogout = () => {
-    localStorage.removeItem('smartqueue_customer_token');
-    localStorage.removeItem('smartqueue_customer_user');
+    localStorage.removeItem('smartq_customer_token');
+    localStorage.removeItem('smartq_customer_user');
     setCustomerToken(null);
     setCustomer(null);
   };

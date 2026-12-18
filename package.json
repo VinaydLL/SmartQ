@@ -1,8 +1,8 @@
 {
-  "name": "smartqueue-mern",
+  "name": "smartq-mern",
   "version": "2.0.0",
   "private": true,
-  "description": "SmartQueue — Full MERN Stack Application (MongoDB + Express.js + React.js + Node.js)",
+  "description": "SmartQ — Full MERN Stack Application (MongoDB + Express.js + React.js + Node.js)",
   "scripts": {
     "start": "node start.js",
     "install:all": "npm --prefix backend install && npm --prefix frontend install",

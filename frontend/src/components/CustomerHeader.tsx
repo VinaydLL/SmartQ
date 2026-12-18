@@ -1,31 +1,18 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Clock, LogIn, LogOut, Ticket, History, ArrowLeft, User } from 'lucide-react';
+import { Clock, LogIn, LogOut, Ticket, History, ArrowLeft, User, ShieldCheck } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
 
 export const CustomerHeader: React.FC = () => {
   const location = useLocation();
   const isHome = location.pathname === '/' || location.pathname === '/customer';
-  const { customer, isCustomerAuthenticated, customerLogout } = useAuth();
+  const { customer, isCustomerAuthenticated, isAuthenticated, customerLogout } = useAuth();
+  const canAccessCustomerNav = isCustomerAuthenticated || isAuthenticated;
 
   return (
     <header className="bg-slate-900 text-white shadow-md sticky top-0 z-40 border-b border-slate-800">
-      {/* SIH Hackathon & Gov Trust Bar */}
-      <div className="bg-slate-950 px-4 py-1 text-xs font-medium text-slate-300 flex items-center justify-between border-b border-slate-800">
-        <div className="flex items-center space-x-2">
-          <span className="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          <span>SIH 2026 • Problem ID: SIH26129 • QSPARK TEAM</span>
-        </div>
-        <div className="hidden sm:flex items-center space-x-4">
-          <span className="text-slate-400">Public Healthcare Smart Queue Portal</span>
-          <Link to="/admin/login" className="text-emerald-400 hover:text-emerald-300 transition-colors">
-            Staff Portal
-          </Link>
-        </div>
-      </div>
-
       {/* Main Navigation Bar */}
-      <div className="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between">
+      <div className="w-full px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
         <div className="flex items-center space-x-3">
           {!isHome && (
             <button
@@ -41,9 +28,9 @@ export const CustomerHeader: React.FC = () => {
               <Clock className="w-5 h-5 text-white" />
             </div>
             <div>
-              <div className="font-extrabold text-lg tracking-wider text-white flex items-center space-x-1.5">
+              <div className="font-extrabold text-lg tracking-wider text-white flex items-center">
                 <span>SMART</span>
-                <span className="text-emerald-400">QUEUE</span>
+                <span className="text-emerald-400">Q</span>
               </div>
               <p className="text-[10px] text-slate-400 -mt-1 tracking-tight">AI Queue Prediction</p>
             </div>
@@ -51,23 +38,27 @@ export const CustomerHeader: React.FC = () => {
         </div>
 
         {/* Action Quick Links */}
-        <div className="flex items-center space-x-2 sm:space-x-3">
-          <Link
-            to="/check-token"
-            className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
-          >
-            <Ticket className="w-4 h-4 text-emerald-400" />
-            <span className="hidden xs:inline">Check Token</span>
-            <span className="xs:hidden">Token</span>
-          </Link>
+        <div className="flex items-center space-x-2 sm:space-x-2.5">
+          {canAccessCustomerNav && (
+            <>
+              <Link
+                to="/check-token"
+                className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+              >
+                <Ticket className="w-4 h-4 text-emerald-400" />
+                <span className="hidden md:inline">Check Token</span>
+                <span className="md:hidden">Token</span>
+              </Link>
 
-          <Link
-            to="/customer/history"
-            className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
-          >
-            <History className="w-4 h-4 text-slate-400" />
-            <span className="hidden sm:inline">History</span>
-          </Link>
+              <Link
+                to="/customer/history"
+                className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition-colors"
+              >
+                <History className="w-4 h-4 text-slate-400" />
+                <span className="hidden sm:inline">History</span>
+              </Link>
+            </>
+          )}
 
           {isCustomerAuthenticated && customer ? (
             <div className="flex items-center space-x-1.5">
@@ -93,6 +84,15 @@ export const CustomerHeader: React.FC = () => {
               <span>Login</span>
             </Link>
           )}
+
+          <Link
+            to={isAuthenticated ? '/admin' : '/admin/login'}
+            className="flex items-center space-x-1.5 px-3 py-1.5 text-xs sm:text-sm font-medium rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-400 hover:text-emerald-300 border border-emerald-500/40 transition-colors"
+          >
+            <ShieldCheck className="w-4 h-4" />
+            <span className="hidden sm:inline">Staff Portal</span>
+            <span className="sm:hidden">Staff</span>
+          </Link>
         </div>
       </div>
     </header>

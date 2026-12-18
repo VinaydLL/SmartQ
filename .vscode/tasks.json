@@ -2,7 +2,7 @@
   "version": "2.0.0",
   "tasks": [
     {
-      "label": "Start SmartQueue (Full Stack)",
+      "label": "Start SmartQ (Full Stack)",
       "type": "shell",
       "command": "npm start",
       "options": {
@@ -16,7 +16,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Start SmartQueue Backend",
+      "label": "Start SmartQ Backend",
       "type": "shell",
       "command": "npm run dev:server",
       "options": {
@@ -26,7 +26,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Start SmartQueue Frontend",
+      "label": "Start SmartQ Frontend",
       "type": "shell",
       "command": "npm run dev:client",
       "options": {
@@ -36,7 +36,7 @@
       "problemMatcher": []
     },
     {
-      "label": "Test SmartQueue Backend",
+      "label": "Test SmartQ Backend",
       "type": "shell",
       "command": "npm test",
       "options": {

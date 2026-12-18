@@ -12,18 +12,18 @@ async function bootstrapDatabase() {
   const hospitalCount = await Hospital.countDocuments();
   if (hospitalCount === 0 && env.MIGRATE_FROM_SQLITE && fs.existsSync(env.SQLITE_DB_PATH)) {
     const migration = await migrateFromSqlite(env.SQLITE_DB_PATH);
-    console.log('[SmartQueue] Migrated existing queue_vision.db records into MongoDB:', migration.counts);
+    console.log('[SmartQ] Migrated existing queue_vision.db records into MongoDB:', migration.counts);
   }
 
   if (env.DEMO_MODE) {
     await DemoService.seedInitialDemoData();
-    console.log('[SmartQueue] MongoDB initialized with SIH 2026 demo dataset.');
+    console.log('[SmartQ] MongoDB initialized with demo dataset.');
   }
 }
 
 async function startServer() {
   await connectDB(env.MONGODB_URI);
-  console.log(`[SmartQueue] Connected to MongoDB: ${env.MONGODB_URI}`);
+  console.log(`[SmartQ] Connected to MongoDB: ${env.MONGODB_URI}`);
 
   await bootstrapDatabase();
 
@@ -32,11 +32,11 @@ async function startServer() {
   wsManager.attachToServer(server);
 
   server.listen(env.PORT, env.HOST, () => {
-    console.log(`[SmartQueue] Express + WebSocket MERN server running on http://${env.HOST}:${env.PORT}`);
+    console.log(`[SmartQ] Express + WebSocket MERN server running on http://${env.HOST}:${env.PORT}`);
   });
 
   const shutdown = async () => {
-    console.log('[SmartQueue] Shutting down gracefully...');
+    console.log('[SmartQ] Shutting down gracefully...');
     server.close(async () => {
       await disconnectDB();
       process.exit(0);
@@ -48,7 +48,7 @@ async function startServer() {
 }
 
 startServer().catch((err) => {
-  console.error('[SmartQueue] Failed to start server:', err);
+  console.error('[SmartQ] Failed to start server:', err);
   process.exit(1);
 });
 

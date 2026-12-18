@@ -60,7 +60,7 @@ export async function simulateCallNext(req, res) {
 
   const result = await QueueService.callNext({
     queueId,
-    adminUserEmail: 'demo-operator@smartqueue.gov.in'
+    adminUserEmail: 'demo-operator@smartq.gov.in'
   });
 
   res.json(result);
@@ -92,7 +92,7 @@ export async function simulateServeCurrent(req, res) {
 
   const result = await QueueService.serveEntry({
     entryId: entry.id,
-    adminUserEmail: 'demo-operator@smartqueue.gov.in'
+    adminUserEmail: 'demo-operator@smartq.gov.in'
   });
 
   return res.json(result);
@@ -111,6 +111,6 @@ export async function resetDemoDatabase(_req, res) {
     // non-fatal websocket broadcast error
   }
 
-  res.json({ message: 'Demo data refreshed successfully for SIH 2026 Presentation' });
+  res.json({ message: 'Demo data refreshed successfully' });
 }
 

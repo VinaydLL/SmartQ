@@ -4,7 +4,7 @@ import { Clock, ShieldCheck, Lock, Mail, ArrowRight, Sparkles, Building2 } from 
 import { useAuth } from '../../contexts/AuthContext';
 
 export const AdminLogin: React.FC = () => {
-  const [email, setEmail] = useState('admin@smartqueue.gov.in');
+  const [email, setEmail] = useState('admin@smartq.gov.in');
   const [password, setPassword] = useState('AdminPassword123!');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -29,7 +29,7 @@ export const AdminLogin: React.FC = () => {
 
   const handleFillDemoCreds = (role: 'SUPER_ADMIN' | 'QUEUE_STAFF') => {
     if (role === 'SUPER_ADMIN') {
-      setEmail('admin@smartqueue.gov.in');
+      setEmail('admin@smartq.gov.in');
       setPassword('AdminPassword123!');
     }
   };
@@ -43,7 +43,7 @@ export const AdminLogin: React.FC = () => {
             <Clock className="w-5 h-5 text-white" />
           </div>
           <span className="font-extrabold text-base tracking-wider">
-            SMART <span className="text-emerald-400">QUEUE</span>
+            SMART<span className="text-emerald-400">Q</span>
           </span>
         </Link>
 
@@ -88,7 +88,7 @@ export const AdminLogin: React.FC = () => {
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   required
-                  placeholder="admin@smartqueue.gov.in"
+                  placeholder="admin@smartq.gov.in"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-sm text-white focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500 outline-none"
                 />
               </div>
@@ -135,7 +135,7 @@ export const AdminLogin: React.FC = () => {
             <div className="flex items-center justify-between text-slate-400 mb-2">
               <span className="flex items-center space-x-1 font-semibold text-slate-300">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
-                <span>SIH 2026 Presentation Credentials:</span>
+                <span>Demo Presentation Credentials:</span>
               </span>
             </div>
             <div
@@ -143,7 +143,7 @@ export const AdminLogin: React.FC = () => {
               className="p-2.5 rounded-xl bg-slate-900 border border-slate-800 hover:border-emerald-500/50 cursor-pointer text-[11px] font-mono transition text-slate-300 flex items-center justify-between"
             >
               <div>
-                <div>Email: <strong className="text-emerald-400">admin@smartqueue.gov.in</strong></div>
+                <div>Email: <strong className="text-emerald-400">admin@smartq.gov.in</strong></div>
                 <div>Pass: <strong className="text-slate-200">AdminPassword123!</strong></div>
               </div>
               <span className="text-[10px] bg-slate-800 text-slate-400 px-2 py-1 rounded">Click to Fill</span>
@@ -154,7 +154,7 @@ export const AdminLogin: React.FC = () => {
 
       {/* Footer */}
       <div className="text-center text-xs text-slate-500 py-3">
-        Smart India Hackathon 2026 • Problem ID: SIH26129 • QSPARK TEAM
+        SmartQ
       </div>
     </div>
   );

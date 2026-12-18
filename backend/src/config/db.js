@@ -32,7 +32,7 @@ export async function connectDB(uri = env.MONGODB_URI) {
 
     // No external mongod running on localhost: start persistent embedded MongoDB automatically
     console.warn(
-      `[SmartQueue] External MongoDB not reachable at ${uri}. Starting local embedded MongoDB...`
+      `[SmartQ] External MongoDB not reachable at ${uri}. Starting local embedded MongoDB...`
     );
 
     const dbPath = path.join(backendDir, '.mongodb-data');
@@ -41,7 +41,7 @@ export async function connectDB(uri = env.MONGODB_URI) {
     try {
       embeddedMongo = await MongoMemoryServer.create({
         instance: {
-          dbName: 'smartqueue',
+          dbName: 'smartq',
           dbPath,
           storageEngine: 'wiredTiger'
         }
@@ -49,13 +49,13 @@ export async function connectDB(uri = env.MONGODB_URI) {
     } catch {
       // Fallback to ephemeral embedded MongoDB if wiredTiger lock/dir fails
       embeddedMongo = await MongoMemoryServer.create({
-        instance: { dbName: 'smartqueue' }
+        instance: { dbName: 'smartq' }
       });
     }
 
-    const embeddedUri = embeddedMongo.getUri('smartqueue');
+    const embeddedUri = embeddedMongo.getUri('smartq');
     await mongoose.connect(embeddedUri);
-    console.log(`[SmartQueue] Embedded MongoDB started at ${embeddedUri}`);
+    console.log(`[SmartQ] Embedded MongoDB started at ${embeddedUri}`);
     return mongoose.connection;
   }
 }

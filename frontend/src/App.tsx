@@ -24,6 +24,25 @@ import { AdminStaff } from './pages/admin/AdminStaff';
 import { AdminAnalytics } from './pages/admin/AdminAnalytics';
 import { AdminAuditLogs } from './pages/admin/AdminAuditLogs';
 
+// Protected Customer Route Guard
+const ProtectedCustomerRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const { isCustomerAuthenticated, isAuthenticated, loading } = useAuth();
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!isCustomerAuthenticated && !isAuthenticated) {
+    return <Navigate to="/" replace />;
+  }
+
+  return <>{children}</>;
+};
+
 // Protected Admin Route Guard
 const ProtectedAdminRoute: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { isAuthenticated, loading } = useAuth();
@@ -49,15 +68,15 @@ export function App() {
       <BrowserRouter>
         <Routes>
           {/* CUSTOMER PORTAL */}
-          {/* Main customer journey: Select Hospital -> Select Service -> Join Queue -> Token Tracking */}
+          {/* Unauthenticated users see the Client / Staff Login & Register Portal on / */}
           <Route path="/" element={<CustomerHome />} />
           <Route path="/customer" element={<CustomerHome />} />
-          <Route path="/select-hospital" element={<SelectHospital />} />
-          <Route path="/select-service" element={<SelectService />} />
-          <Route path="/join-queue" element={<JoinQueueModal />} />
-          <Route path="/queue/:token" element={<TokenTracking />} />
-          <Route path="/check-token" element={<CheckToken />} />
-          <Route path="/customer/history" element={<TokenHistory />} />
+          <Route path="/select-hospital" element={<ProtectedCustomerRoute><SelectHospital /></ProtectedCustomerRoute>} />
+          <Route path="/select-service" element={<ProtectedCustomerRoute><SelectService /></ProtectedCustomerRoute>} />
+          <Route path="/join-queue" element={<ProtectedCustomerRoute><JoinQueueModal /></ProtectedCustomerRoute>} />
+          <Route path="/queue/:token" element={<ProtectedCustomerRoute><TokenTracking /></ProtectedCustomerRoute>} />
+          <Route path="/check-token" element={<ProtectedCustomerRoute><CheckToken /></ProtectedCustomerRoute>} />
+          <Route path="/customer/history" element={<ProtectedCustomerRoute><TokenHistory /></ProtectedCustomerRoute>} />
           <Route path="/customer/login" element={<CustomerLogin />} />
 
           {/* ADMIN PORTAL */}

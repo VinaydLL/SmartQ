@@ -17,7 +17,7 @@ export const CustomerLogin: React.FC = () => {
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
-  const [email, setEmail] = useState('patient@smartqueue.gov.in');
+  const [email, setEmail] = useState('patient@smartq.gov.in');
   const [password, setPassword] = useState('PatientPassword123!');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -53,7 +53,7 @@ export const CustomerLogin: React.FC = () => {
 
   const handleFillDemoPatient = () => {
     setMode('login');
-    setEmail('patient@smartqueue.gov.in');
+    setEmail('patient@smartq.gov.in');
     setPassword('PatientPassword123!');
     setError(null);
   };
@@ -61,7 +61,7 @@ export const CustomerLogin: React.FC = () => {
   const switchMode = (nextMode: 'login' | 'register') => {
     setMode(nextMode);
     setError(null);
-    if (nextMode === 'register' && email === 'patient@smartqueue.gov.in') {
+    if (nextMode === 'register' && email === 'patient@smartq.gov.in') {
       setEmail('');
       setPassword('');
     }
@@ -168,7 +168,7 @@ export const CustomerLogin: React.FC = () => {
                   required
                   value={email}
                   onChange={e => setEmail(e.target.value)}
-                  placeholder="patient@smartqueue.gov.in"
+                  placeholder="patient@smartq.gov.in"
                   className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none"
                 />
               </div>
@@ -222,7 +222,7 @@ export const CustomerLogin: React.FC = () => {
                 className="p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-500/60 cursor-pointer text-[11px] font-mono transition text-slate-700 flex items-center justify-between"
               >
                 <div>
-                  <div>Email: <strong className="text-emerald-700">patient@smartqueue.gov.in</strong></div>
+                  <div>Email: <strong className="text-emerald-700">patient@smartq.gov.in</strong></div>
                   <div>Pass: <strong className="text-slate-900">PatientPassword123!</strong></div>
                 </div>
                 <span className="text-[10px] bg-slate-200 text-slate-700 px-2 py-1 rounded">Click to Fill</span>
@@ -231,8 +231,8 @@ export const CustomerLogin: React.FC = () => {
           )}
 
           <div className="mt-5 pt-4 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-            <Link to="/select-hospital" className="text-slate-500 hover:text-emerald-700 font-medium">
-              Continue as Guest →
+            <Link to="/" className="text-slate-500 hover:text-emerald-700 font-medium">
+              ← Back to Portal
             </Link>
             <Link to="/admin/login" className="text-emerald-700 hover:text-emerald-800 font-semibold inline-flex items-center space-x-1">
               <ShieldCheck className="w-3.5 h-3.5" />

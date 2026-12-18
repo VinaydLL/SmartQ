@@ -1,7 +1,7 @@
 {
-  "name": "smartqueue-server",
+  "name": "smartq-server",
   "version": "1.0.0",
-  "description": "SmartQueue — Express.js + MongoDB (Mongoose) MERN Backend (SIH26129)",
+  "description": "SmartQ — Express.js + MongoDB (Mongoose) MERN Backend",
   "main": "src/server.js",
   "type": "module",
   "scripts": {

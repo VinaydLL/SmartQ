@@ -187,7 +187,7 @@ export const AdminStaff: React.FC = () => {
                 <input
                   type="email"
                   required
-                  placeholder="anita@smartqueue.gov.in"
+                  placeholder="anita@smartq.gov.in"
                   value={email}
                   onChange={e => setEmail(e.target.value)}
                   className="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs outline-none focus:border-emerald-500"

@@ -46,10 +46,10 @@ export const AdminLayout: React.FC = () => {
           >
             {sidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
-          <div className="font-bold text-sm tracking-wider flex items-center space-x-1">
+          <div className="font-bold text-sm tracking-wider flex items-center">
             <span>SMART</span>
-            <span className="text-emerald-400">QUEUE</span>
-            <span className="text-[10px] bg-slate-800 text-emerald-400 px-1.5 py-0.5 rounded font-mono ml-1">ADMIN</span>
+            <span className="text-emerald-400">Q</span>
+            <span className="text-[10px] bg-slate-800 text-emerald-400 px-1.5 py-0.5 rounded font-mono ml-1.5">ADMIN</span>
           </div>
         </div>
 
@@ -81,14 +81,12 @@ export const AdminLayout: React.FC = () => {
                 <Clock className="w-5 h-5 text-white" />
               </div>
               <div>
-                <div className="font-extrabold text-base tracking-wider text-white flex items-center space-x-1">
+                <div className="font-extrabold text-base tracking-wider text-white flex items-center">
                   <span>SMART</span>
-                  <span className="text-emerald-400">QUEUE</span>
+                  <span className="text-emerald-400">Q</span>
                 </div>
                 <div className="text-[10px] text-slate-400 tracking-tight flex items-center space-x-1">
-                  <span>SIH 2026</span>
-                  <span>•</span>
-                  <span>QSPARK TEAM</span>
+                  <span>SmartQ</span>
                 </div>
               </div>
             </Link>
@@ -185,7 +183,7 @@ export const AdminLayout: React.FC = () => {
         </main>
       </div>
 
-      {/* Live SIH Demo Simulation Drawer */}
+      {/* Live Demo Simulation Drawer */}
       <DemoSimulationDrawer onEventTriggered={() => {}} />
     </div>
   );

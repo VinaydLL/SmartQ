@@ -54,7 +54,7 @@ export const TokenTracking: React.FC = () => {
       if (data.status === 'CALLED' && lastChimedPosition !== 0) {
         soundManager.playCalledChime();
         setLastChimedPosition(0);
-        showBrowserNotification('SmartQueue: Your Turn!', {
+        showBrowserNotification('SmartQ: Your Turn!', {
           body: `It's your turn for token ${data.token}. Please proceed to ${data.counter_name || 'Counter 1'}.`
         });
         try {
@@ -63,13 +63,13 @@ export const TokenTracking: React.FC = () => {
       } else if (data.position <= 2 && data.position > 0 && lastChimedPosition !== 2) {
         soundManager.playApproachingChime();
         setLastChimedPosition(2);
-        showBrowserNotification('SmartQueue: Turn Approaching', {
+        showBrowserNotification('SmartQ: Turn Approaching', {
           body: 'Your turn is approaching. Please proceed near the service counters.'
         });
       } else if (data.position === 5 && lastChimedPosition !== 5) {
         soundManager.playApproachingChime();
         setLastChimedPosition(5);
-        showBrowserNotification('SmartQueue Alert', {
+        showBrowserNotification('SmartQ Alert', {
           body: 'You are 5 positions away from your turn.'
         });
       }
@@ -101,7 +101,7 @@ export const TokenTracking: React.FC = () => {
     try {
       await api.post(`/customer/token/${tokenNumber}/leave`);
       setLeaveModalOpen(false);
-      localStorage.removeItem('smartqueue_last_token');
+      localStorage.removeItem('smartq_last_token');
       fetchStatus();
     } catch (err: any) {
       alert(err.message || 'Error leaving queue');
@@ -132,7 +132,7 @@ export const TokenTracking: React.FC = () => {
         <CustomerHeader />
         <main className="flex-1 max-w-lg w-full mx-auto px-4 py-16 text-center">
           <div className="w-12 h-12 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-          <h2 className="text-lg font-bold text-slate-800">Connecting to SmartQueue...</h2>
+          <h2 className="text-lg font-bold text-slate-800">Connecting to SmartQ...</h2>
           <p className="text-xs text-slate-500 mt-1">Retrieving live token position and AI waiting time</p>
         </main>
       </div>

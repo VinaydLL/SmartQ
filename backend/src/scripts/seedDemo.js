@@ -6,7 +6,7 @@ import { DemoService } from '../services/demoService.js';
   try {
     await connectDB(env.MONGODB_URI);
     await DemoService.seedInitialDemoData();
-    console.log('Seeded SmartQueue SIH 2026 demo dataset into MongoDB.');
+    console.log('Seeded SmartQ demo dataset into MongoDB.');
     await disconnectDB();
     process.exit(0);
   } catch (err) {

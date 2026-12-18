@@ -32,7 +32,7 @@ export function errorHandler(err, _req, res, _next) {
     return res.status(400).json({ detail: 'Duplicate record already exists' });
   }
 
-  console.error('[SmartQueue Error]', err);
+  console.error('[SmartQ Error]', err);
   return res.status(500).json({
     detail: err?.message || 'Internal server error'
   });

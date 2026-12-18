@@ -15,15 +15,22 @@ import {
 } from 'lucide-react';
 import { api } from '../../api/client';
 import { Hospital } from '../../types';
+import { useAuth } from '../../contexts/AuthContext';
+import { PortalGate } from '../../components/PortalGate';
 
 export const CustomerHome: React.FC = () => {
+  const { isCustomerAuthenticated, isAuthenticated, loading: authLoading } = useAuth();
+  const canAccessPanel = isCustomerAuthenticated || isAuthenticated;
+
   const [hospitals, setHospitals] = useState<Hospital[]>([]);
   const [loading, setLoading] = useState(true);
   const [recentToken, setRecentToken] = useState<string | null>(null);
 
   useEffect(() => {
+    if (!canAccessPanel) return;
+
     // Check localStorage for most recent active token
-    const lastToken = localStorage.getItem('smartqueue_last_token');
+    const lastToken = localStorage.getItem('smartq_last_token');
     if (lastToken) {
       setRecentToken(lastToken);
     }
@@ -37,7 +44,19 @@ export const CustomerHome: React.FC = () => {
       .catch(() => {
         setLoading(false);
       });
-  }, []);
+  }, [canAccessPanel]);
+
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (!canAccessPanel) {
+    return <PortalGate />;
+  }
 
   const totalWaiting = hospitals.reduce((acc, h) => acc + (h.total_waiting || 0), 0);
 
@@ -77,7 +96,7 @@ export const CustomerHome: React.FC = () => {
             </div>
 
             <h1 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight">
-              SMART <span className="text-emerald-600">QUEUE</span>
+              SMART<span className="text-emerald-600">Q</span>
             </h1>
 
             <p className="text-base sm:text-xl text-slate-600 max-w-xl mx-auto leading-relaxed font-normal">
@@ -176,7 +195,7 @@ export const CustomerHome: React.FC = () => {
 
         {/* Footer */}
         <footer className="mt-12 text-center text-xs text-slate-400 border-t border-slate-200 pt-6">
-          <p>National Smart Queue System • QSPARK TEAM • SIH 2026</p>
+          <p>National Smart Queue System • SmartQ</p>
           <div className="flex justify-center space-x-4 mt-2">
             <Link to="/customer/login" className="hover:text-slate-600">Patient Login</Link>
             <span>•</span>

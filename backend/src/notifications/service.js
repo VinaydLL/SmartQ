@@ -51,9 +51,9 @@ class NotificationService {
     });
 
     if (phoneNumber) {
-      this.smsGateway.sendSms(phoneNumber, `[SMART QUEUE] ${message} (Token: ${tokenNumber})`);
+      this.smsGateway.sendSms(phoneNumber, `[SMARTQ] ${message} (Token: ${tokenNumber})`);
     }
-    this.pushGateway.sendPush(tokenNumber, 'SmartQueue Alert', message);
+    this.pushGateway.sendPush(tokenNumber, 'SmartQ Alert', message);
 
     return notif;
   }

@@ -1,8 +1,8 @@
 /**
- * AI-Powered Dynamic Queue Estimation Engine (AI-SmartQueue-v1.2)
+ * AI-Powered Dynamic Queue Estimation Engine (AI-SmartQ-v1.2)
  * Ported directly from backend/app/prediction/engine.py
  */
-class SmartQueuePredictionEngine {
+class SmartQPredictionEngine {
   constructor() {
     this.peakHourFactors = {
       8: 1.05,
@@ -35,7 +35,7 @@ class SmartQueuePredictionEngine {
         active_counters: Math.max(1, activeCounters),
         avg_service_time: Number(baseAvgServiceMinutes.toFixed(1)),
         queue_velocity: '0.0 patients/min',
-        engine_version: 'AI-SmartQueue-v1.2',
+        engine_version: 'AI-SmartQ-v1.2',
         calculated_at: new Date().toISOString()
       };
     }
@@ -104,11 +104,11 @@ class SmartQueuePredictionEngine {
       active_counters: effectiveCounters,
       avg_service_time: Number(blendedServiceTime.toFixed(1)),
       queue_velocity: `${Number(velocityPatientsPerMin.toFixed(2))} patients/min`,
-      engine_version: 'AI-SmartQueue-v1.2',
+      engine_version: 'AI-SmartQ-v1.2',
       calculated_at: new Date().toISOString()
     };
   }
 }
 
-export const predictionEngine = new SmartQueuePredictionEngine();
+export const predictionEngine = new SmartQPredictionEngine();
 

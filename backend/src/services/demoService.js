@@ -36,7 +36,7 @@ export class DemoService {
     }
 
     // 2. Seed Default Admin User & Demo Customer User
-    const adminEmail = 'admin@smartqueue.gov.in';
+    const adminEmail = 'admin@smartq.gov.in';
     const existingAdmin = await User.findOne({ email: adminEmail });
     if (!existingAdmin) {
       await User.create({
@@ -48,7 +48,7 @@ export class DemoService {
       });
     }
 
-    const demoPatientEmail = 'patient@smartqueue.gov.in';
+    const demoPatientEmail = 'patient@smartq.gov.in';
     const existingPatient = await Customer.findOne({ email: demoPatientEmail });
     if (!existingPatient) {
       await Customer.create({

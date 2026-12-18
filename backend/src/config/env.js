@@ -21,16 +21,16 @@ export const env = {
   PORT: Number(process.env.PORT || 8000),
   HOST: process.env.HOST || '0.0.0.0',
 
-  APP_NAME: process.env.APP_NAME || 'SMART QUEUE',
+  APP_NAME: process.env.APP_NAME || 'SMARTQ',
   APP_VERSION: process.env.APP_VERSION || '2.0.0-mern',
-  PROBLEM_STATEMENT: process.env.PROBLEM_STATEMENT || 'SIH26129 - AI-Powered Smart Queue Prediction & Management',
-  TEAM_NAME: process.env.TEAM_NAME || 'QSPARK TEAM',
+  PROBLEM_STATEMENT: process.env.PROBLEM_STATEMENT || 'AI-Powered Smart Queue Prediction & Management',
+  TEAM_NAME: process.env.TEAM_NAME || 'SmartQ',
 
   API_V1_PREFIX: process.env.API_V1_PREFIX || '/api',
-  SECRET_KEY: process.env.SECRET_KEY || 'smartqueue-super-secret-production-key-sih2026-qspark',
+  SECRET_KEY: process.env.SECRET_KEY || 'smartq-super-secret-production-key',
   ACCESS_TOKEN_EXPIRE_MINUTES: Number(process.env.ACCESS_TOKEN_EXPIRE_MINUTES || 60 * 24),
 
-  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/smartqueue',
+  MONGODB_URI: process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/smartq',
   SQLITE_DB_PATH: process.env.SQLITE_DB_PATH || path.join(rootDir, 'queue_vision.db'),
   MIGRATE_FROM_SQLITE: parseBool(process.env.MIGRATE_FROM_SQLITE, true),
   DEMO_MODE: parseBool(process.env.DEMO_MODE, true),

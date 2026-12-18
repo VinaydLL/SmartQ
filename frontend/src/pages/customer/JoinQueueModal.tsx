@@ -55,10 +55,10 @@ export const JoinQueueModal: React.FC = () => {
       });
 
       // Save token to localStorage for instant recall
-      localStorage.setItem('smartqueue_last_token', response.token);
+      localStorage.setItem('smartq_last_token', response.token);
 
       // Append to token history list in localStorage
-      const historyJson = localStorage.getItem('smartqueue_token_history');
+      const historyJson = localStorage.getItem('smartq_token_history');
       let historyList: string[] = [];
       if (historyJson) {
         try {
@@ -69,7 +69,7 @@ export const JoinQueueModal: React.FC = () => {
       }
       if (!historyList.includes(response.token)) {
         historyList.unshift(response.token);
-        localStorage.setItem('smartqueue_token_history', JSON.stringify(historyList.slice(0, 20)));
+        localStorage.setItem('smartq_token_history', JSON.stringify(historyList.slice(0, 20)));
       }
 
       // Trigger celebration confetti

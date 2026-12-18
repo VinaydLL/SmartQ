@@ -72,7 +72,7 @@ export const DemoSimulationDrawer: React.FC<DemoSimulationDrawerProps> = ({ onEv
     setActing('reset');
     try {
       const res = await api.post<any>('/demo/reset');
-      showFeedback('Demo dataset refreshed for SIH presentation');
+      showFeedback('Demo dataset refreshed');
       if (onEventTriggered) onEventTriggered();
     } catch (e: any) {
       showFeedback(e.message || 'Simulation error');
@@ -91,7 +91,7 @@ export const DemoSimulationDrawer: React.FC<DemoSimulationDrawerProps> = ({ onEv
         <div className="flex items-center space-x-2">
           <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></div>
           <span className="text-xs font-black tracking-wider text-emerald-400 uppercase">
-            SIH 2026 Presentation Demo Mode
+            Presentation Demo Mode
           </span>
         </div>
         <button className="text-slate-400 hover:text-white">

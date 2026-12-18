@@ -1,8 +1,6 @@
-# SMART QUEUE (SmartQueue) — AI-Powered Smart Queue Prediction & Management (MERN Stack)
+# SmartQ — AI-Powered Smart Queue Prediction & Management (MERN Stack)
 
-[![Smart India Hackathon 2026](https://img.shields.io/badge/SIH-2026-blue.svg)](https://www.sih.gov.in/)
-[![Problem Statement](https://img.shields.io/badge/Problem%20ID-SIH26129-emerald.svg)](https://www.sih.gov.in/)
-[![Team](https://img.shields.io/badge/Team-QSPARK%20TEAM-indigo.svg)]()
+[![Team](https://img.shields.io/badge/Team-SmartQ-indigo.svg)]()
 [![MongoDB](https://img.shields.io/badge/Database-MongoDB%20%7C%20Mongoose-47A248.svg)]()
 [![Express](https://img.shields.io/badge/Backend-Express.js%20%7C%20Node.js-000000.svg)]()
 [![React](https://img.shields.io/badge/Frontend-React%2019%20%7C%20TypeScript%20%7C%20Tailwind-61DAFB.svg)]()
@@ -12,9 +10,9 @@
 
 ---
 
-## 🎯 Smart India Hackathon Concept (SIH26129)
+## 🎯 Project Concept
 
-In public healthcare facilities across India, citizens routinely spend hours standing in crowded corridors waiting for outpatient consultations, diagnostics, and dispensaries. **SmartQueue** eliminates physical waiting by providing a real-time, AI-predicted digital queue where citizens can join remotely, receive progressive notifications, and arrive precisely when their turn approaches.
+In public healthcare facilities across India, citizens routinely spend hours standing in crowded corridors waiting for outpatient consultations, diagnostics, and dispensaries. **SmartQ** eliminates physical waiting by providing a real-time, AI-predicted digital queue where citizens can join remotely, receive progressive notifications, and arrive precisely when their turn approaches.
 
 ### 🏛️ The Two Main Portals
 
@@ -32,7 +30,7 @@ In public healthcare facilities across India, citizens routinely spend hours sta
    - Requires JWT authentication (`/admin/login`).
    - Live queue control with instant **CALL NEXT**, **Mark Served**, **Skip**, and **Recall** actions broadcast in real time over WebSockets to connected customers and dashboards.
    - Dynamic counter management, service configuration, staff role access control, analytics charts, and immutable audit logs.
-   - Built-in **SIH 2026 Live Demo Simulation Drawer** to simulate customer joins, queue calls, and completions on the fly.
+   - Built-in **Live Demo Simulation Drawer** to simulate customer joins, queue calls, and completions on the fly.
 
 ---
 
@@ -51,7 +49,7 @@ The waiting time is estimated using an independent module (`backend/src/predicti
 ## 🏗️ MERN Project Architecture
 
 ```
-SmartQueue/
+SmartQ/
 ├── backend/                     # Node.js + Express.js + Mongoose + WebSocket API Server
 │   ├── src/
 │   │   ├── config/              # Environment configuration (env.js) & MongoDB connection (db.js)
@@ -59,7 +57,7 @@ SmartQueue/
 │   │   ├── middleware/          # JWT auth, role guards, input validation, centralized error handler
 │   │   ├── models/              # 12 Mongoose schemas + atomic numeric ID sequence counter
 │   │   ├── notifications/       # Multi-channel notification service (SMS & Push abstractions)
-│   │   ├── prediction/          # Decoupled AI waiting-time estimation engine (AI-SmartQueue-v1.2)
+│   │   ├── prediction/          # Decoupled AI waiting-time estimation engine (AI-SmartQ-v1.2)
 │   │   ├── routes/              # Modular Express REST routers mounted under /api
 │   │   ├── scripts/             # migrateFromSqlite.js (queue_vision.db -> MongoDB) & seedDemo.js
 │   │   ├── services/            # QueueService, AnalyticsService, DemoService
@@ -101,7 +99,7 @@ SmartQueue/
 
 ### 1. One-Click Start (IDE, `npm start`, or Windows Launcher)
 
-- **IDE Start Button**: Open **Run and Debug** (`Ctrl+Shift+D`) and click **Start SmartQueue (Full Stack)** (`F5`).
+- **IDE Start Button**: Open **Run and Debug** (`Ctrl+Shift+D`) and click **Start SmartQ (Full Stack)** (`F5`).
 - **One-Command CLI**:
   ```bash
   npm start
@@ -110,13 +108,13 @@ SmartQueue/
 
 ### 2. Environment Configuration
 
-Copy `.env.example` to `.env` in `SmartQueue/` and configure your MongoDB connection:
+Copy `.env.example` to `.env` in `SmartQ/` and configure your MongoDB connection:
 
 ```bash
 cp .env.example .env
 ```
 
-Default `.env` values connect to `mongodb://127.0.0.1:27017/smartqueue` on port `8000` with `MIGRATE_FROM_SQLITE=true` and `DEMO_MODE=true`.
+Default `.env` values connect to `mongodb://127.0.0.1:27017/smartq` on port `8000` with `MIGRATE_FROM_SQLITE=true` and `DEMO_MODE=true`.
 
 ### 2. Install Dependencies
 
@@ -136,7 +134,7 @@ npm run migrate:sqlite
 npm run dev:server
 ```
 
-> **Note**: On startup, if the MongoDB database is empty and `MIGRATE_FROM_SQLITE=true`, the server automatically imports all existing records from `queue_vision.db` while preserving numeric IDs, relationships, and password hashes, and ensures SIH 2026 demo seed data is ready when `DEMO_MODE=true`.
+> **Note**: On startup, if the MongoDB database is empty and `MIGRATE_FROM_SQLITE=true`, the server automatically imports all existing records from `queue_vision.db` while preserving numeric IDs, relationships, and password hashes, and ensures demo seed data is ready when `DEMO_MODE=true`.
 
 ### 4. Start React Frontend
 
@@ -171,9 +169,9 @@ npm run build:client
 
 ### Admin Portal Credentials
 - **URL**: `http://localhost:5173/admin/login`
-- **Email**: `admin@smartqueue.gov.in`
+- **Email**: `admin@smartq.gov.in`
 - **Password**: `AdminPassword123!`
-- *(Click the "SIH 2026 Presentation Credentials" card on the login screen to autofill)*
+- *(Click the "Demo Presentation Credentials" card on the login screen to autofill)*
 
 ### Live Interactive Flow to Demonstrate:
 1. **Open Customer Window**: Go to `http://localhost:5173`.
@@ -207,5 +205,5 @@ docker-compose ps
 
 ---
 
-## 🏆 Smart India Hackathon 2026 — QSPARK TEAM
-Developed for **Problem Statement ID: SIH26129** (AI-Powered Smart Queue Prediction & Management).
+## 🏆 SmartQ
+AI-Powered Smart Queue Prediction & Management.

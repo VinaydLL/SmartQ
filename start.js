@@ -66,11 +66,11 @@ async function ensureDependencies() {
   const frontendModules = path.join(__dirname, 'frontend', 'node_modules');
 
   if (!fs.existsSync(backendModules)) {
-    console.log('[SmartQueue] Installing backend dependencies...');
+    console.log('[SmartQ] Installing backend dependencies...');
     await runSyncInstall(path.join(__dirname, 'backend'));
   }
   if (!fs.existsSync(frontendModules)) {
-    console.log('[SmartQueue] Installing frontend dependencies...');
+    console.log('[SmartQ] Installing frontend dependencies...');
     await runSyncInstall(path.join(__dirname, 'frontend'));
   }
 }
@@ -83,9 +83,9 @@ async function main() {
   const children = [];
 
   if (backendAlreadyRunning) {
-    console.log('[SmartQueue] Express backend is already running on http://127.0.0.1:8000');
+    console.log('[SmartQ] Express backend is already running on http://127.0.0.1:8000');
   } else {
-    console.log('[SmartQueue] Starting Express + MongoDB backend (http://127.0.0.1:8000)...');
+    console.log('[SmartQ] Starting Express + MongoDB backend (http://127.0.0.1:8000)...');
     const server = spawn(npmCmd, ['run', 'dev'], {
       cwd: path.join(__dirname, 'backend'),
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -97,9 +97,9 @@ async function main() {
   }
 
   if (frontendAlreadyRunning) {
-    console.log('[SmartQueue] React frontend is already running on http://localhost:5173');
+    console.log('[SmartQ] React frontend is already running on http://localhost:5173');
   } else {
-    console.log('[SmartQueue] Starting React + Vite frontend (http://localhost:5173)...');
+    console.log('[SmartQ] Starting React + Vite frontend (http://localhost:5173)...');
     const client = spawn(npmCmd, ['run', 'dev'], {
       cwd: path.join(__dirname, 'frontend'),
       stdio: ['ignore', 'pipe', 'pipe'],
@@ -111,7 +111,7 @@ async function main() {
   }
 
   if (children.length === 0) {
-    console.log('[SmartQueue] Both backend and frontend are already running!');
+    console.log('[SmartQ] Both backend and frontend are already running!');
     return;
   }
 
@@ -119,7 +119,7 @@ async function main() {
   const shutdown = (signal = 'SIGTERM') => {
     if (shuttingDown) return;
     shuttingDown = true;
-    console.log(`\n[SmartQueue] Stopping services (${signal})...`);
+    console.log(`\n[SmartQ] Stopping services (${signal})...`);
     for (const { proc } of children) {
       if (!proc.killed) proc.kill();
     }
@@ -132,7 +132,7 @@ async function main() {
   for (const { name, proc } of children) {
     proc.on('exit', (code) => {
       if (!shuttingDown) {
-        console.error(`[SmartQueue] ${name} exited with code ${code}`);
+        console.error(`[SmartQ] ${name} exited with code ${code}`);
         shutdown(`${name.toUpperCase()}_EXIT`);
       }
     });
@@ -140,6 +140,6 @@ async function main() {
 }
 
 main().catch((err) => {
-  console.error('[SmartQueue] Startup failed:', err);
+  console.error('[SmartQ] Startup failed:', err);
   process.exit(1);
 });

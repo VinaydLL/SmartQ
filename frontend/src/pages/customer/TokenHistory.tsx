@@ -22,7 +22,7 @@ export const TokenHistory: React.FC = () => {
 
   useEffect(() => {
     // Read cached token strings from localStorage
-    const savedJson = localStorage.getItem('smartqueue_token_history');
+    const savedJson = localStorage.getItem('smartq_token_history');
     let savedTokens: string[] = [];
     if (savedJson) {
       try {
